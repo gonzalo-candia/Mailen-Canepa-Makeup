@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Administración | Mailen Canepa</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    body {
+      min-height: 100vh;
+      background: var(--cream);
+    }
+
+    .admin-header {
+      padding: 25px 7%;
+      background: var(--wine);
+      color: var(--cream);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .admin-header h1 {
+      margin: 0;
+      font: 30px var(--script);
+    }
+
+    .admin-main {
+      width: min(100% - 40px, 1000px);
+      margin: 65px auto;
+    }
+
+    .admin-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .admin-title h2 {
+      font: 42px var(--serif);
+      color: var(--wine);
+    }
+
+    .admin-title p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .admin-login,
+    .admin-review {
+      padding: 30px;
+      background: white;
+      border: 1px solid #570D2818;
+      box-shadow: 0 10px 35px #570D280D;
+    }
+
+    .admin-login {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .admin-login h3 {
+      font: 27px var(--serif);
+      color: var(--wine);
+      text-align: center;
+    }
+
+    .admin-login label {
+      display: block;
+      margin: 18px 0 7px;
+      color: var(--wine);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .admin-login input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #E8D7DB;
+      background: #FFFCFA;
+      font: 13px var(--sans);
+    }
+
+    .admin-button {
+      padding: 13px 20px;
+      border: 0;
+      background: var(--wine);
+      color: white;
+      font: 600 11px var(--sans);
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .admin-button:hover {
+      background: var(--wine-dark);
+      transform: translateY(-2px);
+    }
+
+    .admin-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .admin-login .admin-button {
+      width: 100%;
+      margin-top: 25px;
+    }
+
+    .admin-logout {
+      background: transparent;
+      border: 1px solid #ffffff70;
+    }
+
+    .admin-logout:hover {
+      background: var(--cream);
+      color: var(--wine);
+    }
+
+    .admin-message {
+      margin-top: 15px;
+      color: var(--wine);
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-panel.visible {
+      display: block;
+    }
+
+    .admin-counter {
+      margin-bottom: 25px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .admin-review {
+      margin-bottom: 18px;
+    }
+
+    .admin-review-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .admin-review h3 {
+      margin: 0;
+      color: var(--wine);
+      font: 22px var(--serif);
+    }
+
+    .admin-stars {
+      color: #B58A52;
+      letter-spacing: 3px;
+    }
+
+    .admin-comment {
+      margin: 20px 0;
+      color: var(--ink);
+      font: 15px/1.8 var(--serif);
+      overflow-wrap: anywhere;
+    }
+
+    .admin-date {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .admin-delete {
+      background: #F4E5E8;
+      color: var(--wine);
+    }
+
+    .admin-delete:hover {
+      background: #EFCBD3;
+    }
+
+    .admin-empty {
+      padding: 35px;
+      background: white;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .admin-header {
+        padding: 20px;
+      }
+
+      .admin-main {
+        margin: 40px auto;
+      }
+
+      .admin-title h2 {
+        font-size: 34px;
+      }
+
+      .admin-review,
+      .admin-login {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="admin-header">
+
+    <h1>Mailen Canepa</h1>
+
+    <button
+      id="logout-button"
+      class="admin-button admin-logout"
+      hidden
+    >
+      CERRAR SESIÓN
+    </button>
+
+  </header>
+
+  <main class="admin-main">
+
+    <div class="admin-title">
+
+      <span class="eyebrow dark-eyebrow">
+        PANEL PRIVADO
+      </span>
+
+      <h2>
+        Administración de <em>opiniones.</em>
+      </h2>
+
+      <p>
+        Gestioná las experiencias que comparten tus clientas.
+      </p>
+
+    </div>
+
+
+    <!-- INICIAR SESIÓN -->
+
+    <section id="login-section" class="admin-login">
+
+      <h3>Bienvenido ♡</h3>
+
+      <form id="login-form">
+
+        <label for="admin-email">
+          Correo electrónico
+        </label>
+
+        <input
+          type="email"
+          id="admin-email"
+          required
+          autocomplete="username"
+          placeholder="Tu correo"
+        >
+
+        <label for="admin-password">
+          Contraseña
+        </label>
+
+        <input
+          type="password"
+          id="admin-password"
+          required
+          autocomplete="current-password"
+          placeholder="Tu contraseña"
+        >
+
+        <button
+          type="submit"
+          class="admin-button"
+        >
+          INICIAR SESIÓN ↗
+        </button>
+
+        <p
+          id="login-message"
+          class="admin-message"
+          role="status"
+        ></p>
+
+        <button
+          type="button"
+          id="forgot-password"
+          class="admin-button"
+          style="width:100%; margin-top:12px; background:transparent; color:var(--wine); border:1px solid var(--wine);"
+        >
+          OLVIDÉ MI CONTRASEÑA
+        </button>
+
+      </form>
+
+    </section>
+
+
+    <!-- RECUPERAR CONTRASEÑA -->
+
+    <section
+      id="recovery-section"
+      class="admin-login"
+      hidden
+    >
+
+      <h3>Nueva contraseña ♡</h3>
+
+      <p style="text-align:center; color:var(--muted); font-size:13px; line-height:1.7;">
+        Elegí una contraseña nueva para recuperar el acceso al panel.
+      </p>
+
+      <form id="recovery-form">
+
+        <label for="new-password">
+          Nueva contraseña
+        </label>
+
+        <input
+          type="password"
+          id="new-password"
+          required
+          minlength="8"
+          autocomplete="new-password"
+          placeholder="Mínimo 8 caracteres"
+        >
+
+        <label for="confirm-password">
+          Confirmar contraseña
+        </label>
+
+        <input
+          type="password"
+          id="confirm-password"
+          required
+          minlength="8"
+          autocomplete="new-password"
+          placeholder="Repetí tu contraseña"
+        >
+
+        <button
+          type="submit"
+          class="admin-button"
+        >
+          GUARDAR NUEVA CONTRASEÑA
+        </button>
+
+        <p
+          id="recovery-message"
+          class="admin-message"
+          role="status"
+        ></p>
+
+      </form>
+
+    </section>
+
+
+    <!-- PANEL DE ADMINISTRACIÓN -->
+
+    <section
+      id="admin-panel"
+      class="admin-panel"
+    >
+
+      <p
+        id="review-counter"
+        class="admin-counter"
+      ></p>
+
+      <div id="pending-reviews"></div>
+
+      <p
+        id="admin-message"
+        class="admin-message"
+        role="status"
+      ></p>
+
+    </section>
+
+  </main>
+
+
+  <!-- SUPABASE -->
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    defer
+  ></script>
+
+  <script src="admin.js" defer></script>
+
+</body>
+</html>
